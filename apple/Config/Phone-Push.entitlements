@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Turn on once the app has an Apple Developer team: set CODE_SIGN_ENTITLEMENTS for NutusPhone
+	     to Config/Phone-Push.entitlements and enable Push Notifications in Signing & Capabilities.
+	     Use "production" for TestFlight and App Store builds. -->
+	<key>aps-environment</key>
+	<string>development</string>
+</dict>
+</plist>

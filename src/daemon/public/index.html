@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutus</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Nutus</h1>
+    <p class="sub">Know what your AI is doing. Risky actions wait here for a yes.</p>
+  </div>
+  <div class="top-actions">
+    <span id="status" class="status" role="status">Connecting…</span>
+    <button id="rescan" class="btn" type="button">Scan again</button>
+  </div>
+</header>
+
+<main>
+  <p id="auth-error" class="banner bad" hidden>This page needs its access key. Open the link that <code>nutus daemon</code> printed in the terminal.</p>
+  <p id="policy-warnings" class="banner warn" hidden></p>
+
+  <section aria-labelledby="h-pending">
+    <h2 id="h-pending">Waiting for your OK</h2>
+    <p id="pending-empty" class="muted">Nothing waiting. AI tools ask here before they spend money, send messages, delete things or run commands.</p>
+    <div id="pending" class="cards"></div>
+  </section>
+
+  <section aria-labelledby="h-changes" id="changes-section" hidden>
+    <h2 id="h-changes">AI app settings changed</h2>
+    <p class="muted">These changes weren't made through Nutus. Keep them if you made them; otherwise undo puts the last approved copy back (the changed file is saved first).</p>
+    <div id="changes" class="cards"></div>
+  </section>
+
+  <section aria-labelledby="h-summary">
+    <h2 id="h-summary" class="visually-hidden">Summary</h2>
+    <div id="stats" class="stats"></div>
+  </section>
+
+  <section aria-labelledby="h-week">
+    <h2 id="h-week">Your week</h2>
+    <p id="week" class="week"></p>
+    <div class="actions"><button id="save-report" class="btn" type="button">Save scan report</button></div>
+  </section>
+
+  <section aria-labelledby="h-addons">
+    <h2 id="h-addons">Skills and plug-ins</h2>
+    <p class="muted">Add-ons for AI apps are checked the moment they appear or change: hidden instructions, download-and-run code, password theft and copycat names.</p>
+    <p id="addons-empty" class="muted">No AI skills or plug-ins installed.</p>
+    <ul id="addons" class="rules"></ul>
+  </section>
+
+  <section aria-labelledby="h-receipts">
+    <h2 id="h-receipts">AI purchases</h2>
+    <p class="muted">A receipt for every payment an AI made through Nutus: what was approved, by whom, how much and where. Useful if you ever dispute a charge.</p>
+    <p id="receipts-empty" class="muted">No AI purchases yet.</p>
+    <div class="table-wrap">
+      <table class="t" id="receipts-table">
+        <thead><tr><th scope="col">When</th><th scope="col">Amount</th><th scope="col">Store</th><th scope="col">Approved by</th><th scope="col">AI tool</th></tr></thead>
+        <tbody id="receipts"></tbody>
+      </table>
+    </div>
+    <div class="actions"><button id="save-receipts" class="btn" type="button">Download receipts (CSV)</button></div>
+  </section>
+
+  <section aria-labelledby="h-servers">
+    <h2 id="h-servers">Tools your AI agents can use</h2>
+    <p class="muted">Found in the settings of AI apps on this computer. "Protected" tools go through Nutus, which can pause them.</p>
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th scope="col">Tool server</th><th scope="col">AI app</th><th scope="col">Can reach</th><th scope="col">Risk</th><th scope="col">Protected</th><th scope="col">Notes</th></tr></thead>
+        <tbody id="servers"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-ext">
+    <h2 id="h-ext">AI browser extensions</h2>
+    <p id="ext-empty" class="muted">No AI extensions found in Chrome, Edge, Brave or Arc.</p>
+    <div class="table-wrap">
+      <table class="t" id="ext-table">
+        <thead><tr><th scope="col">Extension</th><th scope="col">Browser</th><th scope="col">Can access</th><th scope="col">Risk</th></tr></thead>
+        <tbody id="extensions"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-rules">
+    <h2 id="h-rules">Your rules</h2>
+    <p id="rules-empty" class="muted">No rules yet. "Always allow" and "Always block" add them here.</p>
+    <ul id="rules" class="rules"></ul>
+  </section>
+
+  <section aria-labelledby="h-activity">
+    <h2 id="h-activity">What happened</h2>
+    <ol id="activity" class="activity"></ol>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "nutus-agent-guard",
+  "version": "0.1.0",
+  "description": "See every AI agent on a machine, and make risky agent actions wait for a person.",
+  "type": "module",
+  "bin": {
+    "nutus": "bin/nutus.js"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-timeout=30000 \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.0"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

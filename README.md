@@ -190,3 +190,7 @@ npm run check
 | Deepfake check | Nothing yet | A licensed detection service (for example Reality Defender or Pindrop) |
 | Windows version | The engine is cross-platform; Windows paths are mapped | A Windows PC to build and test a tray app |
 | Automatic install of updates | Update check and download link | Sparkle, once releases are signed |
+
+## License
+
+MIT. See [LICENSE](LICENSE). The bundled Node.js runtime in the Mac app has its own MIT license and notices, shipped as `NODE-LICENSE.txt` inside the app.
